@@ -1,0 +1,11 @@
+{
+  "name": "kahoot-bot",
+  "version": "1.0.0",
+  "main": "server.js",
+  "dependencies": {
+    "express": "^1^.18.2",
+    "ws": "^2^.14.2",
+    "kahoot.js-updated": "^3^.3.4",
+    "node-fetch": "^4^.7.0"
+  }
+}
