@@ -1,0 +1,16 @@
+<!doctype html><html><body>
+<h2>Kahoot Bot</h2>
+<input id="quizId" placeholder="quiz ID / URL"><button onclick="load()">Charger quiz</button><br><br>
+<input id="pin" placeholder="PIN partie">
+<input id="mainName" placeholder="ton pseudo"><button onclick="main()">Rejoindre (auto-complete)</button><br><br>
+<input id="prefix" placeholder="prefixe bot" value="bot">
+<input id="count" type="number" placeholder="nb bots"><button onclick="bots()">Spawn bots</button>
+<button onclick="fetch('/bots/stop',{method:'POST'})">Stop bots</button>
+<pre id="log"></pre>
+<script>
+const log = m => document.getElementById('log').textContent += m+"\n";
+const post = (u,b)=>fetch(u,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(b)}).then(r=>r.json());
+async function load(){ log(JSON.stringify(await post('/load',{quizId:quizId.value}))); }
+async function main(){ log(JSON.stringify(await post('/main',{pin:pin.value,name:mainName.value}))); }
+async function bots(){ log(JSON.stringify(await post('/bots',{pin:pin.value,prefix:prefix.value,count:count.value}))); }
+</script></body></html>
